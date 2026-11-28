@@ -1,4 +1,11 @@
-import { ExportImageIcon, GithubIcon, MindIcon, OpenFileIcon, SaveFileIcon, TrashIcon } from '../../icons';
+import {
+  ExportImageIcon,
+  GithubIcon,
+  MindIcon,
+  OpenFileIcon,
+  SaveFileIcon,
+  TrashIcon,
+} from '../../icons';
 import { useBoard, useListRender } from '@plait-board/react-board';
 import { BoardTransforms, PlaitBoard, PlaitElement, PlaitTheme, Viewport } from '@plait/core';
 import { loadFromJSON, saveAsJSON, saveJSON } from '../../../data/json';
@@ -38,6 +45,23 @@ export const NewMindMap = () => {
   );
 };
 NewMindMap.displayName = 'NewMindMap';
+
+export const ShortcutHelp = () => {
+  const { t } = useI18n();
+  return (
+    <MenuItem
+      data-testid="shortcut-help-button"
+      onSelect={() => {
+        window.dispatchEvent(new CustomEvent(EVENT.SHORTCUT_HELP, { bubbles: true }));
+      }}
+      aria-label={t('menu.shortcutHelp')}
+      shortcut="F1"
+    >
+      {t('menu.shortcutHelp')}
+    </MenuItem>
+  );
+};
+ShortcutHelp.displayName = 'ShortcutHelp';
 
 export const SaveToFile = () => {
   const board = useBoard();
@@ -124,6 +148,7 @@ export const OpenFile = () => {
       }}
       icon={OpenFileIcon}
       aria-label={t('menu.open')}
+      shortcut={getShortcutKey('CtrlOrCmd+O')}
     >
       {t('menu.open')}
     </MenuItem>

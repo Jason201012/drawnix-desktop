@@ -31,7 +31,7 @@ export const ExtraToolsButton = () => {
           icon={ExtraToolsIcon}
           title={t('toolbar.extraTools')}
           aria-label={t('toolbar.extraTools')}
-          onPointerDown={() => {
+          onClick={() => {
             setAppMenuOpen(!appMenuOpen);
           }}
         />

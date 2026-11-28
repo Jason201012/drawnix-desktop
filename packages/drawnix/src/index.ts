@@ -1,6 +1,13 @@
 export * from './drawnix';
 export * from './utils';
 export * from './i18n';
+export {
+  zhTranslations,
+  enTranslations,
+  ruTranslations,
+  arTranslations,
+  viTranslations,
+} from './i18n/translations';
 export { serializeAsJSON } from './data/json';
 export { EVENT } from './constants';
 export type { DrawnixBoard } from './hooks/use-drawnix';

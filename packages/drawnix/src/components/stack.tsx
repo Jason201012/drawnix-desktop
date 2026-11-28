@@ -22,12 +22,14 @@ const RowStack = forwardRef(
     return (
       <div
         className={clsx('stack stack_horizontal', className)}
-        style={{
-          '--gap': gap,
-          alignItems: align,
-          justifyContent,
-          ...style,
-        }}
+        style={
+          {
+            '--gap': gap,
+            alignItems: align,
+            justifyContent,
+            ...style,
+          } as React.CSSProperties
+        }
         ref={ref}
       >
         {children}
@@ -44,12 +46,14 @@ const ColStack = forwardRef(
     return (
       <div
         className={clsx('stack stack_vertical', className)}
-        style={{
-          '--gap': gap,
-          justifyItems: align,
-          justifyContent,
-          ...style,
-        }}
+        style={
+          {
+            '--gap': gap,
+            justifyItems: align,
+            justifyContent,
+            ...style,
+          } as React.CSSProperties
+        }
         ref={ref}
       >
         {children}

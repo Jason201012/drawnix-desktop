@@ -44,12 +44,20 @@
             align-items: center;
             justify-content: center;
             color: var(--color-on-surface);
+            border: 0;
+            background: transparent;
+            font: inherit;
             border-radius: var(--border-radius-sm);;
             cursor: pointer;
 
             &:hover, &.active {
                 --background: var(--color-surface-primary-container);
                 background-color: var(--background);
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--color-primary);
+                outline-offset: 2px;
             }
         }
         .zoom-in-button{
@@ -92,10 +100,13 @@
             padding: 4px 8px;
             cursor: pointer;
             border: none;
-            outline: none;
             font-size: 14px;
             &:hover {
                 background-color: var(--color-surface-primary-container);
+            }
+            &:focus-visible {
+                outline: 2px solid var(--color-primary);
+                outline-offset: 2px;
             }
         }
     }

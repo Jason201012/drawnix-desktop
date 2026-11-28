@@ -27,6 +27,7 @@ export enum EVENT {
   SCROLL = 'scroll',
   MENU_ITEM_SELECT = 'menu.itemSelect',
   NEW_MIND_MAP = 'new-mind-map',
+  SHORTCUT_HELP = 'shortcut-help',
   MESSAGE = 'message',
   FULLSCREENCHANGE = 'fullscreenchange',
 }

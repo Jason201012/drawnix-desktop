@@ -10,6 +10,7 @@ import { useState } from 'react';
 import Menu from '../menu/menu';
 import MenuItem from '../menu/menu-item';
 import { useI18n } from '../../i18n';
+import { getShortcutKey } from '../../utils/common';
 
 export const ZoomToolbar = () => {
   const board = useBoard();
@@ -26,7 +27,9 @@ export const ZoomToolbar = () => {
           visible={true}
           title={t('zoom.out')}
           aria-label={t('zoom.out')}
-          onPointerUp={() => {
+          aria-keyshortcuts="CtrlOrCmd+-"
+          keyBindingLabel={getShortcutKey('CtrlOrCmd+-')}
+          onClick={() => {
             BoardTransforms.updateZoom(board, board.viewport.zoom - 0.1);
           }}
           className="zoom-out-button"
@@ -40,19 +43,22 @@ export const ZoomToolbar = () => {
           placement="bottom-end"
         >
           <PopoverTrigger asChild>
-            <div
+            <button
               key={1}
+              type="button"
               title={t('zoom.fit')}
               aria-label={t('zoom.fit')}
+              aria-haspopup="menu"
+              aria-expanded={zoomMenuOpen}
               className={classNames('zoom-menu-trigger', {
                 active: zoomMenuOpen,
               })}
-              onPointerUp={() => {
+              onClick={() => {
                 setZoomMenuOpen(!zoomMenuOpen);
               }}
             >
               {Number(((board?.viewport?.zoom || 1) * 100).toFixed(0))}%
-            </div>
+            </button>
           </PopoverTrigger>
           <PopoverContent container={container}>
             <Menu
@@ -66,7 +72,7 @@ export const ZoomToolbar = () => {
                   BoardTransforms.fitViewport(board);
                 }}
                 aria-label={t('zoom.fit')}
-                shortcut={`Cmd+Shift+=`}
+                shortcut={getShortcutKey('CtrlOrCmd+Shift+=')}
               >
                 {t('zoom.fit')}
               </MenuItem>
@@ -76,7 +82,7 @@ export const ZoomToolbar = () => {
                   BoardTransforms.updateZoom(board, 1);
                 }}
                 aria-label={t('zoom.100')}
-                shortcut={`Cmd+0`}
+                shortcut={getShortcutKey('CtrlOrCmd+0')}
               >
                 {t('zoom.100')}
               </MenuItem>
@@ -90,7 +96,9 @@ export const ZoomToolbar = () => {
           visible={true}
           title={t('zoom.in')}
           aria-label={t('zoom.in')}
-          onPointerUp={() => {
+          aria-keyshortcuts="CtrlOrCmd+="
+          keyBindingLabel={getShortcutKey('CtrlOrCmd+=')}
+          onClick={() => {
             BoardTransforms.updateZoom(board, board.viewport.zoom + 0.1);
           }}
           className="zoom-in-button"

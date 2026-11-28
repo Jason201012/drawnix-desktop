@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { getShortcutKey } from '@drawnix/drawnix';
 import { uiCopy } from './i18n';
 import './tab-strip.scss';
 
@@ -20,6 +21,7 @@ type TabStripProps = {
   onNew: () => void;
   onHome: () => void;
   onHistory: () => void;
+  onShortcutHelp: () => void;
 };
 
 const MindGlyph = () => (
@@ -84,6 +86,7 @@ export const TabStrip = ({
   onNew,
   onHome,
   onHistory,
+  onShortcutHelp,
 }: TabStripProps) => {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const t = uiCopy(language);
@@ -107,13 +110,21 @@ export const TabStrip = ({
           <HomeGlyph />
         </button>
       </div>
-      <div className="tab-strip__tabs" ref={scrollerRef} role="tablist" aria-label={t.tabs}>
+      <div
+        className="tab-strip__tabs"
+        ref={scrollerRef}
+        role="tablist"
+        aria-label={t.tabs}
+        aria-orientation="horizontal"
+      >
         {tabs.map((tab) => (
           <div
             key={tab.id}
             role="tab"
+            data-tab-id={tab.id}
             aria-selected={tab.active}
             tabIndex={0}
+            aria-label={`${tab.title}${tab.dirty ? `, ${t.unsaved}` : ''}`}
             title={tab.title}
             className={`tab-strip__tab${tab.active ? ' tab-strip__tab--active' : ''}`}
             onClick={() => onActivate(tab.id)}
@@ -121,6 +132,23 @@ export const TabStrip = ({
               if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault();
                 onActivate(tab.id);
+              }
+              if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+                event.preventDefault();
+                const index = tabs.findIndex((item) => item.id === tab.id);
+                const nextIndex =
+                  event.key === 'ArrowRight'
+                    ? (index + 1) % tabs.length
+                    : (index - 1 + tabs.length) % tabs.length;
+                const next = tabs[nextIndex];
+                if (next) {
+                  onActivate(next.id);
+                  requestAnimationFrame(() => {
+                    scrollerRef.current
+                      ?.querySelector<HTMLElement>(`[data-tab-id="${next.id}"]`)
+                      ?.focus();
+                  });
+                }
               }
             }}
             onMouseDown={(event) => {
@@ -159,10 +187,20 @@ export const TabStrip = ({
       >
         <HistoryGlyph />
       </button>
+      <button
+        type="button"
+        className="tab-strip__icon-button tab-strip__help"
+        onClick={onShortcutHelp}
+        aria-label={t.shortcutHelp}
+        aria-keyshortcuts="F1"
+        title={`${t.shortcutHelp} (F1)`}
+      >
+        ?
+      </button>
       <button type="button" className="tab-strip__new" onClick={onNew}>
         <PlusGlyph />
         <span>{t.newTab}</span>
-        <kbd>Ctrl+T</kbd>
+        <kbd>{getShortcutKey('CtrlOrCmd+T')}</kbd>
       </button>
     </div>
   );

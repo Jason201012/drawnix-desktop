@@ -151,6 +151,12 @@
         text-decoration: none;
       }
 
+      &:focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: -2px;
+        background-color: var(--color-surface-primary-container);
+      }
+
       &--setting:hover {
         background-color: var(--color-surface-low);
       }

@@ -2,24 +2,24 @@ import { Translations } from '../types';
 
 const zhTranslations: Translations = {
   // Toolbar items
-  'toolbar.hand': '手形工具 — H',
-  'toolbar.selection': '选择 — V',
-  'toolbar.mind': '思维导图 — M',
-  'toolbar.text': '文本 — T',
-  'toolbar.arrow': '箭头 — A',
+  'toolbar.hand': '手形工具',
+  'toolbar.selection': '选择',
+  'toolbar.mind': '思维导图',
+  'toolbar.text': '文本',
+  'toolbar.arrow': '箭头',
   'toolbar.shape': '形状',
-  'toolbar.image': '图片 — Cmd+U',
+  'toolbar.image': '图片',
   'toolbar.extraTools': '更多工具',
 
-  'toolbar.pen': '画笔 — P',
-  'toolbar.eraser': '橡皮擦 — E',
+  'toolbar.pen': '画笔',
+  'toolbar.eraser': '橡皮擦',
 
   'toolbar.arrow.straight': '直线',
   'toolbar.arrow.elbow': '肘线',
   'toolbar.arrow.curve': '曲线',
 
-  'toolbar.shape.rectangle': '长方形 — R',
-  'toolbar.shape.ellipse': '圆 — O',
+  'toolbar.shape.rectangle': '长方形',
+  'toolbar.shape.ellipse': '圆',
   'toolbar.shape.triangle': '三角形',
   'toolbar.shape.terminal': '开始/结束',
   'toolbar.shape.noteCurlyLeft': '左花括注释',
@@ -29,8 +29,8 @@ const zhTranslations: Translations = {
   'toolbar.shape.roundRectangle': '圆角矩形',
 
   // Zoom controls
-  'zoom.in': '放大 — Cmd++',
-  'zoom.out': '缩小 — Cmd+-',
+  'zoom.in': '放大',
+  'zoom.out': '缩小',
   'zoom.fit': '自适应',
   'zoom.100': '缩放至 100%',
 
@@ -94,6 +94,7 @@ const zhTranslations: Translations = {
   'menu.exportImage.jpg': 'JPG',
   'menu.cleanBoard': '清除画布',
   'menu.github': 'GitHub',
+  'menu.shortcutHelp': '快捷键帮助',
 
   // Dialog translations
   'dialog.mermaid.title': 'Mermaid 转 Drawnix',

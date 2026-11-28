@@ -163,7 +163,7 @@ export const buildDrawnixHotkeyPlugin = (
         return;
       }
 
-      if (isHotkey(['mod+shift+z'], { byKey: true })(event)) {
+      if (isHotkey(['mod+shift+z', 'mod+y'], { byKey: true })(event)) {
         board.redo();
         event.preventDefault();
         return;

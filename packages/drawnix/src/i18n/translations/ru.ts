@@ -2,24 +2,24 @@ import { Translations } from '../types';
 
 const ruTranslations: Translations = {
   // Toolbar items
-  'toolbar.hand': 'Рука — H',
-  'toolbar.selection': 'Выделение — V',
-  'toolbar.mind': 'Mind-карта — M',
-  'toolbar.text': 'Текст — T',
-  'toolbar.arrow': 'Стрелка — A',
+  'toolbar.hand': 'Рука',
+  'toolbar.selection': 'Выделение',
+  'toolbar.mind': 'Mind-карта',
+  'toolbar.text': 'Текст',
+  'toolbar.arrow': 'Стрелка',
   'toolbar.shape': 'Фигуры',
-  'toolbar.image': 'Изображение — Cmd+U',
+  'toolbar.image': 'Изображение',
   'toolbar.extraTools': 'Дополнительно',
 
-  'toolbar.pen': 'Карандаш — P',
-  'toolbar.eraser': 'Ластик — E',
+  'toolbar.pen': 'Карандаш',
+  'toolbar.eraser': 'Ластик',
 
   'toolbar.arrow.straight': 'Прямая стрелка',
   'toolbar.arrow.elbow': 'Ломаная стрелка',
   'toolbar.arrow.curve': 'Кривая стрелка',
 
-  'toolbar.shape.rectangle': 'Прямоугольник — R',
-  'toolbar.shape.ellipse': 'Эллипс — O',
+  'toolbar.shape.rectangle': 'Прямоугольник',
+  'toolbar.shape.ellipse': 'Эллипс',
   'toolbar.shape.triangle': 'Треугольник',
   'toolbar.shape.terminal': 'Останов',
   'toolbar.shape.noteCurlyLeft': 'Фигурная заметка — слева',
@@ -29,8 +29,8 @@ const ruTranslations: Translations = {
   'toolbar.shape.roundRectangle': 'Скруглённый прямоугольник',
 
   // Zoom controls
-  'zoom.in': 'Увеличить — Cmd++',
-  'zoom.out': 'Уменьшить — Cmd+-',
+  'zoom.in': 'Увеличить',
+  'zoom.out': 'Уменьшить',
   'zoom.fit': 'По размеру экрана',
   'zoom.100': 'Сбросить к 100%',
 
@@ -94,6 +94,7 @@ const ruTranslations: Translations = {
   'menu.exportImage.jpg': 'JPG',
   'menu.cleanBoard': 'Очистить доску',
   'menu.github': 'GitHub',
+  'menu.shortcutHelp': 'Горячие клавиши',
 
   // Dialog translations
   'dialog.mermaid.title': 'Mermaid в Drawnix',

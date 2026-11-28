@@ -18,7 +18,11 @@ const MenuItemContent = ({
       <div className="menu-item__text">{children}</div>
       {(shortcut || hasSubmenu) && (
         <div className="menu-item__right">
-          {shortcut && <div className="menu-item__shortcut">{shortcut}</div>}
+          {shortcut && (
+            <div className="menu-item__shortcut" aria-hidden="true">
+              {shortcut}
+            </div>
+          )}
           {hasSubmenu && <div className="menu-item__submenu-indicator">{ChevronRightIcon}</div>}
         </div>
       )}

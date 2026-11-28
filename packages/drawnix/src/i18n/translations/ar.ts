@@ -2,23 +2,23 @@ import { Translations } from '../types';
 
 const arTranslations: Translations = {
   // Toolbar items
-  'toolbar.hand': 'اليد — H',
-  'toolbar.selection': 'التحديد — V',
-  'toolbar.mind': 'خريطة ذهنية — M',
-  'toolbar.eraser': 'ممحاة — E',
-  'toolbar.text': 'نص — T',
-  'toolbar.pen': 'قلم — P',
-  'toolbar.arrow': 'سهم — A',
+  'toolbar.hand': 'اليد',
+  'toolbar.selection': 'التحديد',
+  'toolbar.mind': 'خريطة ذهنية',
+  'toolbar.eraser': 'ممحاة',
+  'toolbar.text': 'نص',
+  'toolbar.pen': 'قلم',
+  'toolbar.arrow': 'سهم',
   'toolbar.shape': 'أشكال',
-  'toolbar.image': 'صورة — Cmd+U',
+  'toolbar.image': 'صورة',
   'toolbar.extraTools': 'أدوات إضافية',
 
   'toolbar.arrow.straight': 'سهم مستقيم',
   'toolbar.arrow.elbow': 'سهم بزوايا',
   'toolbar.arrow.curve': 'سهم منحني',
 
-  'toolbar.shape.rectangle': 'مستطيل — R',
-  'toolbar.shape.ellipse': 'بيضاوي — O',
+  'toolbar.shape.rectangle': 'مستطيل',
+  'toolbar.shape.ellipse': 'بيضاوي',
   'toolbar.shape.triangle': 'مثلث',
   'toolbar.shape.terminal': 'نهائي',
   'toolbar.shape.noteCurlyLeft': 'ملاحظة معقوفة — يسار',
@@ -28,8 +28,8 @@ const arTranslations: Translations = {
   'toolbar.shape.roundRectangle': 'مستطيل دائري الحواف',
 
   // Zoom controls
-  'zoom.in': 'تكبير — Cmd++',
-  'zoom.out': 'تصغير — Cmd+-',
+  'zoom.in': 'تكبير',
+  'zoom.out': 'تصغير',
   'zoom.fit': 'ملاءمة الشاشة',
   'zoom.100': 'تكبير إلى 100%',
 
@@ -93,6 +93,7 @@ const arTranslations: Translations = {
   'menu.exportImage.jpg': 'JPG',
   'menu.cleanBoard': 'مسح اللوحة',
   'menu.github': 'غيت هب',
+  'menu.shortcutHelp': 'اختصارات لوحة المفاتيح',
 
   // Dialog translations
   'dialog.mermaid.title': 'من Mermaid إلى Drawnix',

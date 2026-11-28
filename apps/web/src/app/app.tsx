@@ -38,6 +38,8 @@ import { listen } from '@tauri-apps/api/event';
 import localforage from 'localforage';
 import { TabStrip, DiscardDialog, type TabView } from './tab-strip';
 import { HistoryDrawer, ConfirmDialog, HomePanel, formatSize, type VersionPreview } from './panels';
+import { ShortcutHelpDialog } from './shortcut-help';
+import { matchesShortcut } from './shortcuts';
 import { compareBoardVersions, type VersionDiff } from './version-diff';
 import { uiCopy } from './i18n';
 
@@ -132,6 +134,7 @@ export function App() {
   const [closeRequest, setCloseRequest] = useState<string | null>(null);
   const [storageError, setStorageError] = useState<string | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [shortcutHelpOpen, setShortcutHelpOpen] = useState(false);
   const [historyVersions, setHistoryVersions] = useState<BoardVersionInfo[]>([]);
   const [historyLoading, setHistoryLoading] = useState(false);
   const [previews, setPreviews] = useState<Record<number, VersionPreview>>({});
@@ -160,6 +163,10 @@ export function App() {
   const historyRequestRef = useRef(0);
   const diffRequestRef = useRef(0);
   const openingMapsRef = useRef(new Set<string>());
+  const closedTabsRef = useRef<BoardTab[]>([]);
+  const homeOpenRef = useRef(homeOpen);
+  const historyOpenRef = useRef(historyOpen);
+  const shortcutHelpOpenRef = useRef(shortcutHelpOpen);
   const preferenceRef = useRef(preference);
   const boardRefs = useRef(new Map<string, PlaitBoard>());
   const fileTimers = useRef(new Map<string, number>());
@@ -170,6 +177,10 @@ export function App() {
   const contentSignatures = useRef(new Map<string, string>());
   const persistTimer = useRef<number | undefined>(undefined);
   const loadGuard = useRef(false);
+
+  homeOpenRef.current = homeOpen;
+  historyOpenRef.current = historyOpen;
+  shortcutHelpOpenRef.current = shortcutHelpOpen;
 
   const commitTabs = (next: BoardTab[]) => {
     tabsRef.current = next;
@@ -323,6 +334,13 @@ export function App() {
   };
 
   const performClose = (id: string) => {
+    const closed = tabsRef.current.find((item) => item.id === id);
+    if (closed) {
+      closedTabsRef.current = [
+        closed,
+        ...closedTabsRef.current.filter((item) => item.id !== id),
+      ].slice(0, 10);
+    }
     const position = tabsRef.current.findIndex((item) => item.id === id);
     const next = tabsRef.current.filter((item) => item.id !== id);
     commitTabs(next);
@@ -338,6 +356,18 @@ export function App() {
     if (next.length === 0) {
       setHomeOpen(false);
     }
+    schedulePersist();
+  };
+
+  const reopenClosedTab = () => {
+    const tab = closedTabsRef.current.shift();
+    if (!tab || tabsRef.current.some((item) => item.id === tab.id)) {
+      return;
+    }
+    commitTabs([...tabsRef.current, tab]);
+    commitActive(tab.id);
+    contentSignatures.current.set(tab.id, boardSignature(tab.value));
+    setHomeOpen(false);
     schedulePersist();
   };
 
@@ -878,6 +908,16 @@ export function App() {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented) {
+        return;
+      }
+      if (shortcutHelpOpenRef.current) {
+        if (event.key === 'Escape' || matchesShortcut(event, 'F1')) {
+          event.preventDefault();
+          setShortcutHelpOpen(false);
+        }
+        return;
+      }
       if (cleanupPreviewRef.current) {
         if (event.key === 'Escape' && !cleanupPendingRef.current) {
           event.preventDefault();
@@ -892,8 +932,28 @@ export function App() {
         }
         return;
       }
+      if (matchesShortcut(event, 'F1')) {
+        event.preventDefault();
+        setShortcutHelpOpen(true);
+        return;
+      }
       const target = event.target as HTMLElement;
-      if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
+      const isTyping =
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target.isContentEditable ||
+        !!target.closest('[role="textbox"]');
+      if (event.key === 'Escape') {
+        if (historyOpenRef.current) {
+          event.preventDefault();
+          setHistoryOpen(false);
+        } else if (homeOpenRef.current) {
+          event.preventDefault();
+          setHomeOpen(false);
+        }
+        return;
+      }
+      if (isTyping) {
         return;
       }
       if (closeRequestRef.current) {
@@ -906,16 +966,36 @@ export function App() {
       if (!(event.ctrlKey || event.metaKey) || event.altKey) {
         return;
       }
-      const key = event.key.toLowerCase();
-      if (key === 't') {
+      const board = activeRef.current ? boardRefs.current.get(activeRef.current) : undefined;
+      if (matchesShortcut(event, 'CtrlOrCmd+Shift+T')) {
+        event.preventDefault();
+        reopenClosedTab();
+      } else if (matchesShortcut(event, 'CtrlOrCmd+T')) {
         event.preventDefault();
         newMindTab();
-      } else if (key === 'w') {
+      } else if (matchesShortcut(event, 'CtrlOrCmd+W')) {
         event.preventDefault();
         if (activeRef.current) {
           closeTab(activeRef.current);
         }
-      } else if (event.key === 'Tab') {
+      } else if (matchesShortcut(event, 'CtrlOrCmd+O') && isDesktop) {
+        event.preventDefault();
+        void openDrawnixFile();
+      } else if (matchesShortcut(event, 'CtrlOrCmd+S')) {
+        event.preventDefault();
+        if (activeRef.current) {
+          void flushTabFile(activeRef.current);
+        }
+      } else if (matchesShortcut(event, 'CtrlOrCmd+Shift+Z')) {
+        event.preventDefault();
+        board?.redo();
+      } else if (matchesShortcut(event, 'CtrlOrCmd+Y')) {
+        event.preventDefault();
+        board?.redo();
+      } else if (matchesShortcut(event, 'CtrlOrCmd+Z')) {
+        event.preventDefault();
+        board?.undo();
+      } else if (matchesShortcut(event, 'CtrlOrCmd+Tab')) {
         event.preventDefault();
         const list = tabsRef.current;
         if (list.length < 2) {
@@ -926,9 +1006,28 @@ export function App() {
           ? (position - 1 + list.length) % list.length
           : (position + 1) % list.length;
         activate(list[next].id);
+      } else if (matchesShortcut(event, 'CtrlOrCmd+Shift+H')) {
+        event.preventDefault();
+        if (tabsRef.current.length > 0) {
+          setHomeOpen(true);
+          void refreshHome();
+        }
+      } else if (matchesShortcut(event, 'CtrlOrCmd+Shift+Y')) {
+        event.preventDefault();
+        setHistoryOpen(true);
+      } else {
+        const digit = Number(event.key);
+        if (digit >= 1 && digit <= 9 && !event.shiftKey) {
+          const tab = tabsRef.current[digit - 1];
+          if (tab) {
+            event.preventDefault();
+            activate(tab.id);
+          }
+        }
       }
     };
     const onNewMind = () => newMindTab();
+    const onShortcutHelp = () => setShortcutHelpOpen(true);
     const onRecent = (event: Event) => void openPath((event as CustomEvent<string>).detail);
     const markInteraction = () => {
       if (activeRef.current) {
@@ -962,6 +1061,7 @@ export function App() {
     window.addEventListener('keydown', markInteraction, true);
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener(EVENT.NEW_MIND_MAP, onNewMind);
+    window.addEventListener(EVENT.SHORTCUT_HELP, onShortcutHelp);
     window.addEventListener(OPEN_RECENT_EVENT, onRecent);
     const unlisten = isDesktop
       ? listen<string>('open-file', (event) => void openPath(event.payload))
@@ -975,9 +1075,21 @@ export function App() {
       window.removeEventListener('keydown', markInteraction, true);
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener(EVENT.NEW_MIND_MAP, onNewMind);
+      window.removeEventListener(EVENT.SHORTCUT_HELP, onShortcutHelp);
       window.removeEventListener(OPEN_RECENT_EVENT, onRecent);
       void unlisten?.then((fn) => fn());
     };
+  }, []);
+
+  useEffect(() => {
+    const onBeforeUnload = (event: BeforeUnloadEvent) => {
+      if (tabsRef.current.some((tab) => tab.dirty)) {
+        event.preventDefault();
+        event.returnValue = '';
+      }
+    };
+    window.addEventListener('beforeunload', onBeforeUnload);
+    return () => window.removeEventListener('beforeunload', onBeforeUnload);
   }, []);
 
   useEffect(() => {
@@ -1048,6 +1160,7 @@ export function App() {
           }
         }}
         onHistory={() => setHistoryOpen((open) => !open)}
+        onShortcutHelp={() => setShortcutHelpOpen(true)}
       />
       <div className="workspace__panels">
         {storageError && (
@@ -1276,6 +1389,11 @@ export function App() {
           }}
         />
       )}
+      <ShortcutHelpDialog
+        open={shortcutHelpOpen}
+        language={preference.language}
+        onClose={() => setShortcutHelpOpen(false)}
+      />
     </div>
   );
 }

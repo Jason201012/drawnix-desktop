@@ -21,12 +21,14 @@ import {
   SaveAsFile,
   SaveAsImage,
   SaveToFile,
+  ShortcutHelp,
   Socials,
 } from './app-menu-items';
 import { LanguageSwitcherMenu } from './language-switcher-menu';
 import Menu from '../../menu/menu';
 import MenuSeparator from '../../menu/menu-separator';
 import { useI18n } from '../../../i18n';
+import { getShortcutKey } from '../../../utils/common';
 
 export const AppToolbar = () => {
   const board = useBoard();
@@ -56,7 +58,7 @@ export const AppToolbar = () => {
               icon={MenuIcon}
               title={t('general.menu')}
               aria-label={t('general.menu')}
-              onPointerDown={() => {
+              onClick={() => {
                 setAppMenuOpen(!appMenuOpen);
               }}
             />
@@ -74,6 +76,7 @@ export const AppToolbar = () => {
               <SaveToFile></SaveToFile>
               <SaveAsFile></SaveAsFile>
               <SaveAsImage></SaveAsImage>
+              <ShortcutHelp></ShortcutHelp>
               <CleanBoard></CleanBoard>
               <MenuSeparator />
               <LanguageSwitcherMenu />
@@ -88,7 +91,9 @@ export const AppToolbar = () => {
           visible={true}
           title={t('general.undo')}
           aria-label={t('general.undo')}
-          onPointerUp={() => {
+          aria-keyshortcuts="CtrlOrCmd+Z"
+          keyBindingLabel={getShortcutKey('CtrlOrCmd+Z')}
+          onClick={() => {
             board.undo();
           }}
           disabled={isUndoDisabled}
@@ -100,7 +105,9 @@ export const AppToolbar = () => {
           visible={true}
           title={t('general.redo')}
           aria-label={t('general.redo')}
-          onPointerUp={() => {
+          aria-keyshortcuts="CtrlOrCmd+Shift+Z"
+          keyBindingLabel={getShortcutKey('CtrlOrCmd+Shift+Z')}
+          onClick={() => {
             board.redo();
           }}
           disabled={isRedoDisabled}
@@ -114,7 +121,9 @@ export const AppToolbar = () => {
             visible={true}
             title={t('general.duplicate')}
             aria-label={t('general.duplicate')}
-            onPointerUp={() => {
+            aria-keyshortcuts="CtrlOrCmd+D"
+            keyBindingLabel={getShortcutKey('CtrlOrCmd+D')}
+            onClick={() => {
               duplicateElements(board);
             }}
           />
@@ -128,7 +137,9 @@ export const AppToolbar = () => {
             visible={true}
             title={t('general.delete')}
             aria-label={t('general.delete')}
-            onPointerUp={() => {
+            aria-keyshortcuts="Delete Backspace"
+            keyBindingLabel="Del"
+            onClick={() => {
               deleteFragment(board);
             }}
           />

@@ -2,24 +2,24 @@ import { Translations } from '../types';
 
 const enTranslations: Translations = {
   // Toolbar items
-  'toolbar.hand': 'Hand — H',
-  'toolbar.selection': 'Selection — V',
-  'toolbar.mind': 'Mind — M',
-  'toolbar.text': 'Text — T',
-  'toolbar.arrow': 'Arrow — A',
+  'toolbar.hand': 'Hand',
+  'toolbar.selection': 'Selection',
+  'toolbar.mind': 'Mind',
+  'toolbar.text': 'Text',
+  'toolbar.arrow': 'Arrow',
   'toolbar.shape': 'Shape',
-  'toolbar.image': 'Image — Cmd+U',
+  'toolbar.image': 'Image',
   'toolbar.extraTools': 'Extra Tools',
 
-  'toolbar.pen': 'Pen — P',
-  'toolbar.eraser': 'Eraser — E',
+  'toolbar.pen': 'Pen',
+  'toolbar.eraser': 'Eraser',
 
   'toolbar.arrow.straight': 'Straight Arrow Line',
   'toolbar.arrow.elbow': 'Elbow Arrow Line',
   'toolbar.arrow.curve': 'Curve Arrow Line',
 
-  'toolbar.shape.rectangle': 'Rectangle — R',
-  'toolbar.shape.ellipse': 'Ellipse — O',
+  'toolbar.shape.rectangle': 'Rectangle',
+  'toolbar.shape.ellipse': 'Ellipse',
   'toolbar.shape.triangle': 'Triangle',
   'toolbar.shape.terminal': 'Terminal',
   'toolbar.shape.noteCurlyLeft': 'Curly Note — Left',
@@ -29,8 +29,8 @@ const enTranslations: Translations = {
   'toolbar.shape.roundRectangle': 'Round Rectangle',
 
   // Zoom controls
-  'zoom.in': 'Zoom In — Cmd++',
-  'zoom.out': 'Zoom Out — Cmd+-',
+  'zoom.in': 'Zoom In',
+  'zoom.out': 'Zoom Out',
   'zoom.fit': 'Fit to Screen',
   'zoom.100': 'Zoom to 100%',
 
@@ -92,6 +92,7 @@ const enTranslations: Translations = {
   'menu.exportImage.jpg': 'JPG',
   'menu.cleanBoard': 'Clear Board',
   'menu.github': 'GitHub',
+  'menu.shortcutHelp': 'Keyboard Shortcuts',
 
   // Dialog translations
   'dialog.mermaid.title': 'Mermaid to Drawnix',

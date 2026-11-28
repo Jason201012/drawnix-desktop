@@ -191,6 +191,8 @@
   .tab-strip__tab--active &,
   &:focus-visible {
     opacity: 0.75;
+    outline: 2px solid var(--chrome-accent);
+    outline-offset: 1px;
   }
 
   &:hover {
@@ -559,6 +561,11 @@
   }
 }
 
+.tab-strip__help {
+  font-size: 15px;
+  font-weight: 700;
+}
+
 .tab-strip__icon-button {
   display: flex;
   align-items: center;
@@ -831,6 +838,13 @@
   &:hover {
     background: var(--chrome-accent-mid);
   }
+}
+
+.home-panel :where(button, input):focus-visible,
+.history-drawer :where(button):focus-visible,
+.storage-error button:focus-visible {
+  outline: 2px solid var(--chrome-accent);
+  outline-offset: 2px;
 }
 
 .home-panel {

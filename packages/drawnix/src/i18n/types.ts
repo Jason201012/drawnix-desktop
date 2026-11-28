@@ -98,6 +98,7 @@ export interface Translations {
   'menu.exportImage.jpg': string;
   'menu.cleanBoard': string;
   'menu.github': string;
+  'menu.shortcutHelp': string;
 
   // Dialog translations
   'dialog.mermaid.title': string;

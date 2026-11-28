@@ -39,6 +39,7 @@ import { ExtraToolsButton } from './extra-tools/extra-tools-button';
 import { addImage } from '../../utils/image';
 import { Translations, useI18n } from '../../i18n';
 import { FREEHANDS } from '../../constants/freehand';
+import { getShortcutKey } from '../../utils/common';
 
 export enum PopupKey {
   'shape' = 'shape',
@@ -52,6 +53,7 @@ type AppToolButtonProps = {
   icon: React.ReactNode;
   pointer?: DrawnixPointerType;
   key?: PopupKey | 'image' | 'extra-tools';
+  shortcut?: string;
 };
 
 const isBasicPointer = (pointer: string) => {
@@ -63,44 +65,52 @@ export const BUTTONS: AppToolButtonProps[] = [
     icon: HandIcon,
     pointer: PlaitPointerType.hand,
     titleKey: 'toolbar.hand',
+    shortcut: 'H',
   },
   {
     icon: SelectionIcon,
     pointer: PlaitPointerType.selection,
     titleKey: 'toolbar.selection',
+    shortcut: 'V',
   },
   {
     icon: MindIcon,
     pointer: MindPointerType.mind,
     titleKey: 'toolbar.mind',
+    shortcut: 'M',
   },
   {
     icon: TextIcon,
     pointer: BasicShapes.text,
     titleKey: 'toolbar.text',
+    shortcut: 'T',
   },
   {
     icon: FeltTipPenIcon,
     pointer: FreehandShape.feltTipPen,
     titleKey: 'toolbar.pen',
     key: PopupKey.freehand,
+    shortcut: 'P',
   },
   {
     icon: StraightArrowLineIcon,
     titleKey: 'toolbar.arrow',
     key: PopupKey.arrow,
     pointer: ArrowLineShape.straight,
+    shortcut: 'A',
   },
   {
     icon: ShapeIcon,
     titleKey: 'toolbar.shape',
     key: PopupKey.shape,
     pointer: BasicShapes.rectangle,
+    shortcut: 'R',
   },
   {
     icon: ImageIcon,
     titleKey: 'toolbar.image',
     key: 'image',
+    shortcut: 'CtrlOrCmd+U',
   },
   {
     icon: ExtraToolsIcon,
@@ -257,11 +267,15 @@ export const CreationToolbar = () => {
                     aria-label={
                       lastFreehandButton.titleKey ? t(lastFreehandButton.titleKey) : 'Freehand'
                     }
+                    aria-keyshortcuts={button.shortcut}
+                    keyBindingLabel={button.shortcut ? getShortcutKey(button.shortcut) : null}
                     onPointerDown={() => {
-                      setFreehandOpen(!freehandOpen);
                       if (lastFreehandButton.pointer) {
                         onPointerDown(lastFreehandButton.pointer);
                       }
+                    }}
+                    onClick={() => {
+                      setFreehandOpen(!freehandOpen);
                     }}
                     onPointerUp={() => {
                       onPointerUp();
@@ -319,8 +333,9 @@ export const CreationToolbar = () => {
                     icon={lastShapeButton?.icon || button.icon}
                     title={button.titleKey ? t(button.titleKey) : 'Shape'}
                     aria-label={button.titleKey ? t(button.titleKey) : 'Shape'}
+                    aria-keyshortcuts={button.shortcut}
+                    keyBindingLabel={button.shortcut ? getShortcutKey(button.shortcut) : null}
                     onPointerDown={() => {
-                      setShapeOpen(!shapeOpen);
                       if (isShapePointer(board)) {
                         BoardTransforms.updatePointerType(board, board.pointer);
                       } else {
@@ -330,6 +345,9 @@ export const CreationToolbar = () => {
                         setCreationMode(board, BoardCreationMode.drawing);
                         BoardTransforms.updatePointerType(board, toolState.lastShapePointer);
                       }
+                    }}
+                    onClick={() => {
+                      setShapeOpen(!shapeOpen);
                     }}
                   />
                 </PopoverTrigger>
@@ -365,8 +383,9 @@ export const CreationToolbar = () => {
                     icon={lastArrowButton?.icon || button.icon}
                     title={button.titleKey ? t(button.titleKey) : ''}
                     aria-label={button.titleKey ? t(button.titleKey) : ''}
+                    aria-keyshortcuts={button.shortcut}
+                    keyBindingLabel={button.shortcut ? getShortcutKey(button.shortcut) : null}
                     onPointerDown={() => {
-                      setArrowOpen(!arrowOpen);
                       if (isArrowLinePointer(board)) {
                         BoardTransforms.updatePointerType(board, board.pointer);
                       } else {
@@ -376,6 +395,9 @@ export const CreationToolbar = () => {
                           pointer: toolState.lastArrowPointer,
                         });
                       }
+                    }}
+                    onClick={() => {
+                      setArrowOpen(!arrowOpen);
                     }}
                   />
                 </PopoverTrigger>
@@ -404,14 +426,11 @@ export const CreationToolbar = () => {
               checked={isChecked(button)}
               title={button.titleKey ? t(button.titleKey) : ''}
               aria-label={button.titleKey ? t(button.titleKey) : ''}
-              onPointerDown={() => {
+              aria-keyshortcuts={button.shortcut}
+              keyBindingLabel={button.shortcut ? getShortcutKey(button.shortcut) : null}
+              onChange={() => {
                 if (button.pointer && !isBasicPointer(button.pointer)) {
                   onPointerDown(button.pointer);
-                }
-              }}
-              onPointerUp={() => {
-                if (button.pointer && !isBasicPointer(button.pointer)) {
-                  onPointerUp();
                 } else if (button.pointer && isBasicPointer(button.pointer)) {
                   BoardTransforms.updatePointerType(board, button.pointer);
                   updateToolState({ pointer: button.pointer });

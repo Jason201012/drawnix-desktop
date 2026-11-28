@@ -68,6 +68,9 @@ export const ToolButton = React.forwardRef((props: ToolButtonProps, ref) => {
   const isMountedRef = useRef(true);
 
   const onClick = async (event: React.MouseEvent) => {
+    if (isDisabled) {
+      return;
+    }
     const ret = 'onClick' in props && props.onClick?.(event);
 
     if (isPromiseLike(ret)) {
@@ -96,6 +99,13 @@ export const ToolButton = React.forwardRef((props: ToolButtonProps, ref) => {
   }, []);
 
   const lastPointerTypeRef = useRef<EventPointerType | null>(null);
+  const isDisabled = isLoading || !!props.disabled;
+  const shortcut = props.keyBindingLabel ?? props['aria-keyshortcuts'] ?? undefined;
+  const baseTitle = props.title ?? props['aria-label'];
+  const title =
+    shortcut && baseTitle && !baseTitle.includes(shortcut)
+      ? `${baseTitle} (${shortcut})`
+      : props.title;
 
   if (props.type === 'button' || props.type === 'icon' || props.type === 'submit') {
     const type = (props.type === 'icon' ? 'button' : props.type) as 'button' | 'submit';
@@ -116,8 +126,10 @@ export const ToolButton = React.forwardRef((props: ToolButtonProps, ref) => {
         style={props.style}
         data-testid={props['data-testid']}
         hidden={props.hidden}
-        title={props.title}
+        title={title}
         aria-label={props['aria-label']}
+        aria-keyshortcuts={props['aria-keyshortcuts']}
+        aria-disabled={isDisabled || undefined}
         type={type}
         onClick={onClick}
         onPointerDown={(event) => {
@@ -130,7 +142,6 @@ export const ToolButton = React.forwardRef((props: ToolButtonProps, ref) => {
           props.onPointerUp?.({ pointerType: event.pointerType || null });
         }}
         ref={innerRef}
-        disabled={isLoading || !!props.disabled}
       >
         {(props.icon || props.label) && (
           <div className="tool-icon__icon" aria-hidden="true" aria-disabled={!!props.disabled}>
@@ -149,7 +160,7 @@ export const ToolButton = React.forwardRef((props: ToolButtonProps, ref) => {
   return (
     <label
       className={classNames('tool-icon', props.className)}
-      title={props.title}
+      title={title}
       onPointerDown={(event) => {
         lastPointerTypeRef.current = event.pointerType || null;
         props.onPointerDown?.({

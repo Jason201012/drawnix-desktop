@@ -66,8 +66,24 @@
     background-color: initial;
 
     &:focus-visible {
-      box-shadow: 0 0 0 2px var(--color-primary);
-      outline: none;
+      outline: 2px solid var(--color-primary);
+      outline-offset: 2px;
+    }
+
+    &[aria-disabled='true'] {
+      cursor: default;
+
+      &:active,
+      &:focus-visible,
+      &:hover {
+        background-color: initial;
+        border: none;
+        box-shadow: none;
+      }
+
+      svg {
+        color: var(--color-disabled);
+      }
     }
 
     &.tool-icon--selected {

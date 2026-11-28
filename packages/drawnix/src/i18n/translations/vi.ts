@@ -2,24 +2,24 @@ import { Translations } from '../types';
 
 const viTranslations: Translations = {
   // Toolbar items
-  'toolbar.hand': 'Kéo — H',
-  'toolbar.selection': 'Chọn — V',
-  'toolbar.mind': 'Mind Map — M',
-  'toolbar.text': 'Văn bản — T',
-  'toolbar.arrow': 'Mũi tên — A',
+  'toolbar.hand': 'Kéo',
+  'toolbar.selection': 'Chọn',
+  'toolbar.mind': 'Mind Map',
+  'toolbar.text': 'Văn bản',
+  'toolbar.arrow': 'Mũi tên',
   'toolbar.shape': 'Hình dạng',
-  'toolbar.image': 'Hình ảnh — Cmd+U',
+  'toolbar.image': 'Hình ảnh',
   'toolbar.extraTools': 'Công cụ mở rộng',
 
-  'toolbar.pen': 'Bút vẽ — P',
-  'toolbar.eraser': 'Tẩy — E',
+  'toolbar.pen': 'Bút vẽ',
+  'toolbar.eraser': 'Tẩy',
 
   'toolbar.arrow.straight': 'Mũi tên thẳng',
   'toolbar.arrow.elbow': 'Mũi tên vuông góc',
   'toolbar.arrow.curve': 'Mũi tên cong',
 
-  'toolbar.shape.rectangle': 'Hình chữ nhật — R',
-  'toolbar.shape.ellipse': 'Hình elip — O',
+  'toolbar.shape.rectangle': 'Hình chữ nhật',
+  'toolbar.shape.ellipse': 'Hình elip',
   'toolbar.shape.triangle': 'Hình tam giác',
   'toolbar.shape.terminal': 'Terminal',
   'toolbar.shape.noteCurlyLeft': 'Ghi chú ngoặc móc trái',
@@ -29,8 +29,8 @@ const viTranslations: Translations = {
   'toolbar.shape.roundRectangle': 'Hình chữ nhật bo tròn',
 
   // Zoom controls
-  'zoom.in': 'Phóng to — Cmd++',
-  'zoom.out': 'Thu nhỏ — Cmd+-',
+  'zoom.in': 'Phóng to',
+  'zoom.out': 'Thu nhỏ',
   'zoom.fit': 'Vừa màn hình',
   'zoom.100': 'Zoom 100%',
 
@@ -94,6 +94,7 @@ const viTranslations: Translations = {
   'menu.exportImage.jpg': 'JPG',
   'menu.cleanBoard': 'Xóa bảng',
   'menu.github': 'GitHub',
+  'menu.shortcutHelp': 'Phím tắt',
 
   // Dialog translations
   'dialog.mermaid.title': 'Mermaid sang Drawnix',
