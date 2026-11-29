@@ -78,6 +78,27 @@ $verticalBreakpoint: 861px;
     }
   }
 
+  .ttd-dialog__image-status {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: -0.4rem 0 1rem;
+    color: var(--color-on-surface);
+    font-size: 12px;
+
+    progress {
+      flex: 1;
+      accent-color: var(--color-primary);
+    }
+  }
+
+  .ttd-dialog__image-warning {
+    margin: -0.4rem 0 1rem;
+    color: var(--chrome-danger, #d93a40);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
   .ttd-dialog-templates {
     display: flex;
     align-items: center;

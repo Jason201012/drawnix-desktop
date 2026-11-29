@@ -90,6 +90,7 @@ const enTranslations: Translations = {
   'menu.exportImage.svg': 'SVG',
   'menu.exportImage.png': 'PNG',
   'menu.exportImage.jpg': 'JPG',
+  'menu.exportXMind': 'Export XMind',
   'menu.cleanBoard': 'Clear Board',
   'menu.github': 'GitHub',
   'menu.shortcutHelp': 'Keyboard Shortcuts',
@@ -114,6 +115,10 @@ const enTranslations: Translations = {
   'dialog.markdown.importFile': 'Import Markdown / XMind',
   'dialog.markdown.importing': 'Importing…',
   'dialog.markdown.importFailed': 'Import failed. Check the file format.',
+  'dialog.markdown.imageFallback': 'Image',
+  'dialog.markdown.localizingImages': 'Localizing remote images…',
+  'dialog.markdown.imagesFailed':
+    'Some remote images could not be downloaded; text placeholders were kept.',
   'dialog.markdown.templates': 'Templates',
   'dialog.error.loadMermaid': 'Failed to load Mermaid library',
 

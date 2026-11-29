@@ -92,6 +92,7 @@ const viTranslations: Translations = {
   'menu.exportImage.svg': 'SVG',
   'menu.exportImage.png': 'PNG',
   'menu.exportImage.jpg': 'JPG',
+  'menu.exportXMind': 'Xuất XMind',
   'menu.cleanBoard': 'Xóa bảng',
   'menu.github': 'GitHub',
   'menu.shortcutHelp': 'Phím tắt',
@@ -116,6 +117,9 @@ const viTranslations: Translations = {
   'dialog.markdown.importFile': 'Nhập Markdown / XMind',
   'dialog.markdown.importing': 'Đang nhập…',
   'dialog.markdown.importFailed': 'Nhập thất bại. Hãy kiểm tra định dạng tệp.',
+  'dialog.markdown.imageFallback': 'Hình ảnh',
+  'dialog.markdown.localizingImages': 'Đang chuyển ảnh từ xa về máy…',
+  'dialog.markdown.imagesFailed': 'Một số ảnh từ xa không tải được; đã giữ chữ thay thế.',
   'dialog.markdown.templates': 'Mẫu',
   'dialog.error.loadMermaid': 'Không thể tải thư viện Mermaid',
 

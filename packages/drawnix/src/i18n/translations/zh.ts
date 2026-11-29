@@ -92,6 +92,7 @@ const zhTranslations: Translations = {
   'menu.exportImage.svg': 'SVG',
   'menu.exportImage.png': 'PNG',
   'menu.exportImage.jpg': 'JPG',
+  'menu.exportXMind': '导出 XMind',
   'menu.cleanBoard': '清除画布',
   'menu.github': 'GitHub',
   'menu.shortcutHelp': '快捷键帮助',
@@ -116,6 +117,9 @@ const zhTranslations: Translations = {
   'dialog.markdown.importFile': '导入 Markdown / XMind',
   'dialog.markdown.importing': '正在导入…',
   'dialog.markdown.importFailed': '导入失败，请检查文件格式',
+  'dialog.markdown.imageFallback': '图片',
+  'dialog.markdown.localizingImages': '正在本地化远程图片…',
+  'dialog.markdown.imagesFailed': '部分远程图片下载失败，已保留文字占位。',
   'dialog.markdown.templates': '模板',
   'dialog.error.loadMermaid': '加载 Mermaid 库失败',
 

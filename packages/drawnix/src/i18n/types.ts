@@ -96,6 +96,7 @@ export interface Translations {
   'menu.exportImage.svg': string;
   'menu.exportImage.png': string;
   'menu.exportImage.jpg': string;
+  'menu.exportXMind': string;
   'menu.cleanBoard': string;
   'menu.github': string;
   'menu.shortcutHelp': string;
@@ -119,6 +120,9 @@ export interface Translations {
   'dialog.markdown.importFile': string;
   'dialog.markdown.importing': string;
   'dialog.markdown.importFailed': string;
+  'dialog.markdown.imageFallback': string;
+  'dialog.markdown.localizingImages': string;
+  'dialog.markdown.imagesFailed': string;
   'dialog.markdown.templates': string;
   'dialog.error.loadMermaid': string;
 

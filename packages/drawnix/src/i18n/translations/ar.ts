@@ -91,6 +91,7 @@ const arTranslations: Translations = {
   'menu.exportImage.svg': 'SVG',
   'menu.exportImage.png': 'PNG',
   'menu.exportImage.jpg': 'JPG',
+  'menu.exportXMind': 'تصدير XMind',
   'menu.cleanBoard': 'مسح اللوحة',
   'menu.github': 'غيت هب',
   'menu.shortcutHelp': 'اختصارات لوحة المفاتيح',
@@ -115,6 +116,9 @@ const arTranslations: Translations = {
   'dialog.markdown.importFile': 'استيراد Markdown / XMind',
   'dialog.markdown.importing': 'جارٍ الاستيراد…',
   'dialog.markdown.importFailed': 'فشل الاستيراد. تحقق من تنسيق الملف.',
+  'dialog.markdown.imageFallback': 'صورة',
+  'dialog.markdown.localizingImages': 'جارٍ تحويل الصور البعيدة إلى محلية…',
+  'dialog.markdown.imagesFailed': 'تعذر تنزيل بعض الصور البعيدة؛ تم الاحتفاظ بعناصر نصية بديلة.',
   'dialog.markdown.templates': 'القوالب',
   'dialog.error.loadMermaid': 'فشل في تحميل مكتبة Mermaid',
 

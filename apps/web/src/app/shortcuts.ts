@@ -48,6 +48,11 @@ export const getShortcutGroups = (language: string): ShortcutGroup[] => {
           label: label(language, 'menu.exportImage.svg'),
           shortcut: 'CtrlOrCmd+Shift+E',
         },
+        {
+          id: 'export-xmind',
+          label: label(language, 'menu.exportXMind'),
+          shortcut: 'CtrlOrCmd+Shift+X',
+        },
         { id: 'close-tab', label: t.closeTabLabel, shortcut: 'CtrlOrCmd+W' },
         { id: 'reopen-tab', label: t.reopenTab, shortcut: 'CtrlOrCmd+Shift+T' },
         { id: 'next-tab', label: t.nextTab, shortcut: 'CtrlOrCmd+Tab' },

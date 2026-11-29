@@ -2,6 +2,8 @@ import { BoardTransforms, getSelectedElements, PlaitBoard, PlaitPointerType } fr
 import { isHotkey } from 'is-hotkey';
 import { addImage, canCopySelectionAs, copySelectionAsSvg, saveAsSvg } from '../utils/image';
 import { saveAsJSON, saveJSON } from '../data/json';
+import { saveAsXMind } from '../data/xmind';
+import { AbortError } from '../errors';
 import {
   DrawnixBoard,
   DrawnixFreehandPointer,
@@ -41,6 +43,15 @@ export const buildDrawnixHotkeyPlugin = (
       ) {
         if (isHotkey(['mod+shift+e'], { byKey: true })(event)) {
           saveAsSvg(board);
+          event.preventDefault();
+          return;
+        }
+        if (isHotkey(['mod+shift+x'], { byKey: true })(event)) {
+          void saveAsXMind(board).catch((error) => {
+            if (!(error instanceof AbortError)) {
+              console.error(error);
+            }
+          });
           event.preventDefault();
           return;
         }

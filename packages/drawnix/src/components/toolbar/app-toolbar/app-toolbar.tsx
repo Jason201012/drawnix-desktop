@@ -15,6 +15,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '../../popover/popover';
 import { useState } from 'react';
 import {
   CleanBoard,
+  ExportXMind,
   NewMindMap,
   OpenFile,
   RecentFiles,
@@ -76,6 +77,7 @@ export const AppToolbar = () => {
               <SaveToFile></SaveToFile>
               <SaveAsFile></SaveAsFile>
               <SaveAsImage></SaveAsImage>
+              <ExportXMind></ExportXMind>
               <ShortcutHelp></ShortcutHelp>
               <CleanBoard></CleanBoard>
               <MenuSeparator />

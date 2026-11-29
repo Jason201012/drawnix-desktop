@@ -92,6 +92,7 @@ const ruTranslations: Translations = {
   'menu.exportImage.svg': 'SVG',
   'menu.exportImage.png': 'PNG',
   'menu.exportImage.jpg': 'JPG',
+  'menu.exportXMind': 'Экспорт XMind',
   'menu.cleanBoard': 'Очистить доску',
   'menu.github': 'GitHub',
   'menu.shortcutHelp': 'Горячие клавиши',
@@ -116,6 +117,10 @@ const ruTranslations: Translations = {
   'dialog.markdown.importFile': 'Импорт Markdown / XMind',
   'dialog.markdown.importing': 'Импорт…',
   'dialog.markdown.importFailed': 'Ошибка импорта. Проверьте формат файла.',
+  'dialog.markdown.imageFallback': 'Изображение',
+  'dialog.markdown.localizingImages': 'Локализация удалённых изображений…',
+  'dialog.markdown.imagesFailed':
+    'Некоторые удалённые изображения не загружены; оставлены текстовые заполнители.',
   'dialog.markdown.templates': 'Шаблоны',
   'dialog.error.loadMermaid': 'Не удалось загрузить библотеку Mermaid',
 

@@ -8,7 +8,10 @@ import {
 } from '../../icons';
 import { useBoard, useListRender } from '@plait-board/react-board';
 import { BoardTransforms, PlaitBoard, PlaitElement, PlaitTheme, Viewport } from '@plait/core';
+import { PlaitMind } from '@plait/mind';
 import { loadFromJSON, saveAsJSON, saveJSON } from '../../../data/json';
+import { saveAsXMind } from '../../../data/xmind';
+import { AbortError } from '../../../errors';
 import MenuItem from '../../menu/menu-item';
 import MenuItemLink from '../../menu/menu-item-link';
 import MenuSeparator from '../../menu/menu-separator';
@@ -244,6 +247,30 @@ export const SaveAsImage = () => {
   );
 };
 SaveAsImage.displayName = 'SaveAsImage';
+
+export const ExportXMind = () => {
+  const board = useBoard();
+  const { t } = useI18n();
+  return (
+    <MenuItem
+      icon={ExportImageIcon}
+      data-testid="xmind-export-button"
+      disabled={!board.children.some(PlaitMind.isMind)}
+      onSelect={() => {
+        void saveAsXMind(board).catch((error) => {
+          if (!(error instanceof AbortError)) {
+            console.error(error);
+          }
+        });
+      }}
+      aria-label={t('menu.exportXMind')}
+      shortcut={getShortcutKey('CtrlOrCmd+Shift+X')}
+    >
+      {t('menu.exportXMind')}
+    </MenuItem>
+  );
+};
+ExportXMind.displayName = 'ExportXMind';
 
 export const CleanBoard = () => {
   const { appState, setAppState } = useDrawnix();

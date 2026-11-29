@@ -17,6 +17,12 @@ import {
 } from '@plait/core';
 import { MindElement } from '@plait/mind';
 import { readImportFile } from '../../data/import';
+import {
+  applyMarkdownImages,
+  prepareMarkdownImages,
+  type MarkdownImageCache,
+  type MarkdownImageProgress,
+} from '../../data/markdown-images';
 
 export interface MarkdownToDrawnixLibProps {
   loaded: boolean;
@@ -57,6 +63,9 @@ const MarkdownToDrawnix = () => {
   const deferredText = useDeferredValue(text.trim());
   const [error, setError] = useState<Error | null>(null);
   const [importing, setImporting] = useState(false);
+  const [imageProgress, setImageProgress] = useState<MarkdownImageProgress | null>(null);
+  const [importWarning, setImportWarning] = useState<string | null>(null);
+  const imageCacheRef = useRef<MarkdownImageCache>(new Map());
   const fileInputRef = useRef<HTMLInputElement>(null);
   const board = useBoard();
   const templates = [
@@ -80,6 +89,7 @@ const MarkdownToDrawnix = () => {
   const importFile = async (file: File) => {
     setImporting(true);
     setError(null);
+    setImportWarning(null);
     try {
       setText(await readImportFile(file));
     } catch (error) {
@@ -100,28 +110,55 @@ const MarkdownToDrawnix = () => {
   }, [language]);
 
   useEffect(() => {
+    const controller = new AbortController();
+    let active = true;
     const convertMarkdown = async () => {
+      setImageProgress(null);
+      setImportWarning(null);
       try {
         const api = await markdownToDrawnixLib.api;
+        const localized = await prepareMarkdownImages(deferredText, {
+          cache: imageCacheRef.current,
+          signal: controller.signal,
+          fallbackLabel: t('dialog.markdown.imageFallback'),
+          onProgress: (progress) => {
+            if (active) {
+              setImageProgress(progress);
+            }
+          },
+        });
+        if (!active) {
+          return;
+        }
         let ret;
         try {
-          ret = await api.parseMarkdownToDrawnix(deferredText);
+          ret = await api.parseMarkdownToDrawnix(localized.markdown);
         } catch {
-          ret = await api.parseMarkdownToDrawnix(deferredText.replace(/"/g, "'"));
+          ret = await api.parseMarkdownToDrawnix(localized.markdown.replace(/"/g, "'"));
         }
-        const mind = ret;
+        const mind = applyMarkdownImages(ret, localized.images, localized.fallbackLabel);
         mind.points = [[0, 0]];
-        if (mind) {
-          setValue([mind]);
-          setError(null);
+        setValue([mind]);
+        setError(null);
+        if (localized.images.some((image) => image.failed)) {
+          setImportWarning(t('dialog.markdown.imagesFailed'));
         }
       } catch (err: any) {
-        setError(err);
+        if (active && err?.name !== 'AbortError') {
+          setError(err);
+        }
+      } finally {
+        if (active) {
+          setImageProgress(null);
+        }
       }
     };
-    convertMarkdown();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [deferredText, markdownToDrawnixLib]);
+    void convertMarkdown();
+    return () => {
+      active = false;
+      controller.abort();
+    };
+  }, [deferredText, markdownToDrawnixLib, t]);
 
   const insertToBoard = () => {
     if (!value.length) {
@@ -160,8 +197,16 @@ const MarkdownToDrawnix = () => {
             }
           }}
         />
-        <button type="button" disabled={importing} onClick={() => fileInputRef.current?.click()}>
-          {importing ? t('dialog.markdown.importing') : t('dialog.markdown.importFile')}
+        <button
+          type="button"
+          disabled={importing || !!imageProgress}
+          onClick={() => fileInputRef.current?.click()}
+        >
+          {imageProgress
+            ? t('dialog.markdown.localizingImages')
+            : importing
+              ? t('dialog.markdown.importing')
+              : t('dialog.markdown.importFile')}
         </button>
         <div className="ttd-dialog-templates">
           <span>{t('dialog.markdown.templates')}</span>
@@ -172,6 +217,7 @@ const MarkdownToDrawnix = () => {
               onClick={() => {
                 setText(template.markdown);
                 setError(null);
+                setImportWarning(null);
               }}
             >
               {template.label}
@@ -179,6 +225,23 @@ const MarkdownToDrawnix = () => {
           ))}
         </div>
       </div>
+      {imageProgress && (
+        <div className="ttd-dialog__image-status" role="status">
+          <progress
+            max={imageProgress.total}
+            value={imageProgress.completed}
+            aria-label={t('dialog.markdown.localizingImages')}
+          />
+          <span>
+            {imageProgress.completed}/{imageProgress.total}
+          </span>
+        </div>
+      )}
+      {importWarning && (
+        <p className="ttd-dialog__image-warning" role="status">
+          {importWarning}
+        </p>
+      )}
       <TTDDialogPanels>
         <TTDDialogPanel label={t('dialog.markdown.syntax')}>
           <TTDDialogInput
